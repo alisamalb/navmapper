@@ -23,9 +23,10 @@ The alignment currently contains only the following sequences:
 Each FASTA header follows the format: >protein-isoform
 
 ## Usage
+```
 python navmapper.py alignment.fasta \
     --protein nav1.2 \
     --isoform 1 \
     --residue Y \
     --resnum 1771
-
+```

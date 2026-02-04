@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>NavMapper</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+        label {
+            display: block;
+            margin-top: 1rem;
+        }
+        input, button {
+            margin-top: 0.3rem;
+        }
+        pre {
+            background: #f5f5f5;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>NavMapper</h1>
+    <p>Map residues across aligned Nav channel isoforms and report flanking sequence context.</p>
+
+    <label>
+        Alignment FASTA file
+        <input type="file" id="alignmentFile" />
+    </label>
+
+    <label>
+        Protein (e.g. nav1.2)
+        <input type="text" id="protein" value="nav1.2" />
+    </label>
+
+    <label>
+        Isoform
+        <input type="text" id="isoform" value="1" />
+    </label>
+
+    <label>
+        Residue (single letter)
+        <input type="text" id="residue" value="Y" />
+    </label>
+
+    <label>
+        Residue number
+        <input type="number" id="resnum" value="1771" />
+    </label>
+
+    <button id="runBtn">Run NavMapper</button>
+
+    <pre id="output"></pre>
+
+    <script src="navmapper.js"></script>
+</body>
+</html>

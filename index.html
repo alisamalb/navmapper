@@ -2,61 +2,126 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>NavMapper</title>
+    <link rel="icon" href="logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css" />
     <style>
-        body {
-            font-family: sans-serif;
-            max-width: 800px;
-            margin: 2rem auto;
+        @font-face {
+            font-family: "Akaya Telivigala";
+            src: url("fonts/AkayaTelivigala-Regular.ttf") format("truetype");
+            font-display: swap;
         }
-        label {
-            display: block;
-            margin-top: 1rem;
+        /* The header is the only place the display font is used. */
+        .page-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
         }
-        input, button {
-            margin-top: 0.3rem;
+        .page-header img {
+            width: 72px;
+            height: 72px;
         }
-        pre {
-            background: #f5f5f5;
-            padding: 1rem;
-            margin-top: 1.5rem;
-            white-space: pre-wrap;
+        .page-header h1 {
+            font-family: "Akaya Telivigala", cursive;
+            font-size: 3.5rem;
+            line-height: 1;
+        }
+        .result-card {
+            margin: 1rem 0;
+            padding: 0.75rem 1rem;
+        }
+        .result-card .tabs {
+            margin-bottom: 0.5rem;
+        }
+        .result-card code {
+            font-size: 0.85em;
         }
     </style>
 </head>
 <body>
-    <h1>NavMapper</h1>
-    <p>Map residues across aligned Nav channel isoforms and report flanking sequence context.</p>
+    <section class="section">
+        <div class="container">
+            <header class="page-header">
+                <img src="logo.svg" alt="NavMapper logo" />
+                <h1>NavMapper</h1>
+            </header>
 
-    <label>
-        Alignment FASTA file
-        <input type="file" id="alignmentFile" />
-    </label>
+            <p class="subtitle is-5">
+                Map residues across Nav channels: human Nav1.1&ndash;Nav1.9 isoforms and the bacterial channels NavAb and NavMs.
+                Bacterial channels are stored as four repeats, one per domain. Bacterial queries return the four eukaryotic loci.
+                Eukaryotic queries return the bacterial residue, numbered in repeat 1.
+            </p>
 
-    <label>
-        Protein (e.g. nav1.2)
-        <input type="text" id="protein" value="nav1.2" />
-    </label>
+            <div class="box">
+                <h2 class="title is-5">Alignment</h2>
+                <div class="columns">
+                    <div class="column">
+                        <div class="field">
+                            <label class="label" for="matrix">Substitution matrix</label>
+                            <div class="select is-fullwidth">
+                                <select id="matrix">
+                                    <option value="BLOSUM62" selected>BLOSUM62 (default)</option>
+                                    <option value="BLOSUM45">BLOSUM45</option>
+                                    <option value="BLOSUM80">BLOSUM80</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="field">
+                            <label class="label" for="bacteria">Bacterial channels</label>
+                            <div class="select is-fullwidth">
+                                <select id="bacteria">
+                                    <option value="NavAb+NavMs" selected>NavAb + NavMs (default)</option>
+                                    <option value="NavAb">NavAb only</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p id="alignInfo" class="help"></p>
+                <details>
+                    <summary class="help">Use my own alignment FASTA instead</summary>
+                    <div class="file has-name mt-3">
+                        <label class="file-label">
+                            <input class="file-input" type="file" id="customFile" />
+                            <span class="file-cta"><span class="file-label">Choose FASTA&hellip;</span></span>
+                        </label>
+                    </div>
+                </details>
+            </div>
 
-    <label>
-        Isoform
-        <input type="text" id="isoform" value="1" />
-    </label>
+            <div class="box">
+                <h2 class="title is-5">Query</h2>
+                <div class="columns is-multiline">
+                    <div class="column is-5">
+                        <label class="label" for="protein">Channel</label>
+                        <div class="select is-fullwidth"><select id="protein"></select></div>
+                    </div>
+                    <div class="column is-3">
+                        <label class="label" for="isoform">Isoform</label>
+                        <div class="select is-fullwidth"><select id="isoform"></select></div>
+                    </div>
+                    <div class="column is-2">
+                        <label class="label" for="residue">Residue</label>
+                        <input class="input" type="text" id="residue" value="Y" maxlength="1" />
+                    </div>
+                    <div class="column is-2">
+                        <label class="label" for="resnum">Number</label>
+                        <input class="input" type="number" id="resnum" value="1771" min="1" />
+                    </div>
+                </div>
+                <p class="help">Bacterial residue numbers refer to repeat 1 (the ungapped sequence).</p>
+                <button id="runBtn" class="button is-warning mt-4" type="button">Run NavMapper</button>
+            </div>
 
-    <label>
-        Residue (single letter)
-        <input type="text" id="residue" value="Y" />
-    </label>
+            <div id="output"></div>
+        </div>
+    </section>
 
-    <label>
-        Residue number
-        <input type="number" id="resnum" value="1771" />
-    </label>
-
-    <button id="runBtn">Run NavMapper</button>
-
-    <pre id="output"></pre>
-
+    <script src="alignments.js"></script>
     <script src="navmapper.js"></script>
 </body>
 </html>
